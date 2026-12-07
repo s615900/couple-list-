@@ -9,7 +9,9 @@ couple-list/
 ├── public/              前端（Vercel 直接當靜態網站）
 │   ├── index.html
 │   ├── css/style.css
-│   └── js/app.js        分類設定在最上面的 CATS、GROUPS
+│   ├── js/app.js        分類設定在最上面的 CATS、GROUPS
+│   ├── manifest.webmanifest、sw.js、offline.html   手機桌面 App
+│   └── icons/、apple-touch-icon.png               圖示
 ├── api/                 Vercel 函式（後端）
 │   ├── auth/google.js   GET 導去 Google 登入
 │   ├── auth/callback.js GET Google 登入完跳回來

@@ -149,7 +149,8 @@ function render(){
     `<button class="chip" data-c="${i}" aria-pressed="${cat===i}"><span class="dot" style="background:${color(i)}"></span>${CATS[i]} ${items.filter(x=>x.cat===i&&!x.done).length}</button>`).join('')+'</div></div>').join('');
   for(const b of $('tabs').querySelectorAll('[data-t]'))b.setAttribute('aria-pressed',b.dataset.t===tab);
   $('vHome').hidden=tab!=='home';$('vList').hidden=tab!=='list'&&tab!=='done';$('vMe').hidden=tab!=='me';
-  $('title').textContent={home:'我們的兩人清單',list:'清單',done:'已完成',me:'我的'}[tab];
+  $('title').textContent={home:'首頁',list:'清單',done:'已完成',me:'我的'}[tab];
+  $('title').parentElement.hidden=tab==='home'; // 首頁名稱已經在頂列
   const stat=tab==='done'?'done':'todo',c=tab==='done'?-1:cat; // 已完成頁列出所有分類（含百岳）
   $('filter').hidden=tab!=='list';$('filter').textContent=`${c<0?'全部分類':CATS[c]}　▾`;
   const q=$('q').value.trim();
@@ -236,6 +237,8 @@ $('undo').addEventListener('click',()=>{const u=undoItem;undoItem=null;$('toast'
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me)load(true)});
 
 // ===== 啟動 =====
+// 手機桌面 App 用；本機開發不註冊，避免快取干擾
+if('serviceWorker' in navigator&&location.hostname!=='localhost')navigator.serviceWorker.register('/sw.js').catch(()=>{});
 // Google 登入失敗時會帶 ?err= 回到首頁
 const LOGIN_ERR={denied:'這個 Google 帳號不在名單裡',cancel:'已取消登入',expired:'登入逾時，請再按一次',failed:'Google 登入失敗，請再試一次',config:'伺服器的 Google 登入還沒設定好'};
 const errCode=new URLSearchParams(location.search).get('err');

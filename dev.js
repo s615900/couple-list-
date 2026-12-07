@@ -19,7 +19,7 @@ function autoLogin(req) {
 }
 
 const API = ['items', 'me', 'logout', 'auth/google', 'auth/callback'];
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 http.createServer(async (req, res) => {
   loadEnv();
   // 免登入時要擋掉別的網站偷連本機：網址和來源都必須是自己
