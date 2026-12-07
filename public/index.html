@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>兩人清單</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 登入畫面 -->
+<section class="wrap login" id="login" hidden>
+  <h1>我們的兩人清單</h1>
+  <p class="lsub">登入後，新增和完成的項目會記下是誰做的。</p>
+  <div class="lform">
+    <a class="btn gbtn" href="/api/auth/google">使用 Google 帳號登入</a>
+    <p class="lerr" id="lErr" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- 主畫面 -->
+<div id="app" hidden>
+<header class="wrap top">
+  <h1>我們的兩人清單</h1>
+  <div class="names"><span id="who"></span><button class="link" id="logout">登出</button></div>
+  <div class="stub">
+    <div class="big" id="big"></div>
+    <div class="bars" id="bars"></div>
+  </div>
+</header>
+
+<div class="ctl"><div class="wrap">
+  <div class="chips" id="chips"></div>
+  <div class="tools"><div class="seg" id="seg">
+    <button data-s="todo">待完成</button><button data-s="done">已完成</button><button data-s="all">全部</button>
+  </div><input id="q" type="search" placeholder="搜尋，例如：玉山、台東" aria-label="搜尋"></div>
+  <form class="add" id="add">
+    <select id="aCat" aria-label="分類"></select>
+    <input id="aTitle" placeholder="想一起做什麼？例如：去吃巷口那家拉麵" maxlength="60" required>
+    <button class="btn">加入清單</button>
+  </form>
+</div></div>
+
+<main class="wrap">
+  <p class="status" id="status" aria-live="polite"></p>
+  <ul class="list" id="list"></ul>
+</main>
+</div>
+
+<div class="toast" id="toast" hidden><span id="tmsg"></span><button id="undo">復原</button></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

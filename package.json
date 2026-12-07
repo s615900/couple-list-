@@ -1,0 +1,12 @@
+{
+  "name": "couple-list",
+  "version": "2.0.0",
+  "private": true,
+  "description": "兩人清單：兩個帳號登入，資料存在 Ragic",
+  "scripts": {
+    "dev": "vercel dev --listen 3012"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
