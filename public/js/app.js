@@ -67,12 +67,25 @@ $('file').addEventListener('change',async()=>{
   saveMe({avatar},'照片已更新');
 });
 $('resetPic').addEventListener('click',()=>saveMe({avatar:''},'已改回 Google 照片'));
-let pick=null; // 首頁推薦中的項目編號
+let pick=null,rolling=false; // 首頁抽到的項目編號
 const count=i=>{const a=items.filter(x=>x.cat===i);return{all:a.length,done:a.filter(x=>x.done).length}};
+const anyOf=a=>a[Math.floor(Math.random()*a.length)];
+// 抽籤：先抽分類、再抽該分類裡未完成的一項，百岳有 200 座才不會每次都抽到山
 function suggest(){
-  const todo=items.filter(x=>!x.done&&x.cat>=0),fun=todo.filter(x=>!PK.includes(x.cat));
-  const pool=(fun.length?fun:todo).filter(x=>x.id!==pick);
-  const x=pool[Math.floor(Math.random()*pool.length)];if(x)pick=x.id;
+  const todo=items.filter(x=>!x.done&&x.cat>=0&&x.id!==pick);
+  if(!todo.length)return;
+  const c=anyOf([...new Set(todo.map(x=>x.cat))]);
+  pick=anyOf(todo.filter(x=>x.cat===c)).id;
+}
+// 開獎前讓籤滾動一下
+function roll(){
+  const todo=items.filter(x=>!x.done&&x.cat>=0),el=$('today').querySelector('b');
+  if(rolling||!el)return;
+  const finish=()=>{rolling=false;suggest();renderHome();$('today').querySelector('b')?.classList.add('pop')};
+  if(todo.length<2||matchMedia('(prefers-reduced-motion:reduce)').matches){finish();return}
+  rolling=true;$('today').classList.add('rolling');let n=0;
+  const t=setInterval(()=>{const x=anyOf(todo);el.textContent=`${ICON[x.cat]} ${x.title}`;
+    if(++n>=12){clearInterval(t);$('today').classList.remove('rolling');finish()}},70);
 }
 function renderHome(){
   const done=items.filter(x=>x.done).length,pct=items.length?Math.round(done/items.length*100):0;
@@ -82,8 +95,8 @@ function renderHome(){
   $('left').textContent=done?`還有 ${items.length-done} 件等著我們`:'從第一件開始吧！';
   let x=items.find(i=>i.id===pick&&!i.done);if(!x){suggest();x=items.find(i=>i.id===pick&&!i.done)}
   $('today').hidden=!x;
-  if(x)$('today').innerHTML=`<small>今天要不要…</small><b>${ICON[x.cat]||'✨'} ${esc(x.title)}</b><span>${esc(x.note||CATS[x.cat])}</span>${link(x.url)}
-    <div><button data-a="again">換一個</button><button data-c="${x.cat}">去看看</button></div>`;
+  if(x)$('today').innerHTML=`<small>🎲 抽籤：今天要不要…</small><b>${ICON[x.cat]||'✨'} ${esc(x.title)}</b><span>${esc(x.note||CATS[x.cat])}</span>${link(x.url)}
+    <div><button data-a="again">🎲 換一個</button><button data-c="${x.cat}">去看看</button></div>`;
   $('peaks').innerHTML=PK.map(i=>{const c=count(i),next=items.filter(x=>x.cat===i&&!x.done).sort((a,b)=>a.n-b.n)[0];
     return `<button data-c="${i}" style="--cc:${color(i)}"><span>${CATS[i]}</span><b>${c.done}<small> / ${c.all}</small></b><em>${next?'下一座：'+esc(next.title):'全部攻頂！'}</em>
       <svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 28 14l12 11L68 2l22 24 10-7 20 21z"/></svg></button>`}).join('');
@@ -185,7 +198,8 @@ $('add').addEventListener('submit',e=>{e.preventDefault();const t=$('aTitle').va
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=+b.dataset.c;$('catSheet').hidden=true;tab='list';render();scrollTo(0,0)});
 $('overview').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;cat=+b.dataset.c;render();scrollTo(0,0)});
 $('vHome').addEventListener('click',e=>{
-  if(e.target.closest('[data-a="again"]')){suggest();renderHome();return}
+  if(rolling)return;
+  if(e.target.closest('[data-a="again"]')){roll();return}
   const b=e.target.closest('[data-c]');if(!b)return;cat=+b.dataset.c;tab='list';$('q').value='';render();scrollTo(0,0)});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;
   tab=b.dataset.t;editing=null;status('');$('q').value='';render();scrollTo(0,0)});

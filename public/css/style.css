@@ -171,3 +171,10 @@ button{cursor:pointer}
 .recent li button{flex:1;border:0;background:none;padding:0;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}
 .recent li button span{display:grid;overflow-wrap:anywhere}
 .ghost.wide{width:100%;margin-top:12px}
+
+/* 抽籤 */
+.today.rolling b{opacity:.6}
+.today.rolling span,.today.rolling .lnk{visibility:hidden}
+.today b.pop{animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.9);opacity:0}60%{transform:scale(1.04)}to{transform:none;opacity:1}}
+.today b{justify-self:start}
