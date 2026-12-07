@@ -67,7 +67,7 @@ button{cursor:pointer}
 .empty{text-align:center;color:var(--mute);padding:40px 10px}
 .empty .hn{font-size:26px;color:var(--ink);display:block;margin-bottom:4px}
 .sample{font-size:13px;color:var(--mute);text-align:center;margin:0}
-.toast{position:fixed;left:50%;white-space:nowrap;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 30px #0004;transition:opacity .2s;z-index:9}
+.toast{position:fixed;left:50%;width:max-content;max-width:calc(100% - 32px);bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 30px #0004;transition:opacity .2s;z-index:9}
 .toast[hidden]{display:none}
 .toast button{border:0;background:var(--acc);color:#fff;border-radius:10px;min-height:40px;padding:0 14px;font-weight:700}
 .status{font-size:13px;color:var(--mute);text-align:right;min-height:20px;margin:6px 0 0}
@@ -155,3 +155,19 @@ button{cursor:pointer}
 .groups button{border:0;background:none;padding:4px 0;display:grid;justify-items:center;gap:2px;font-size:13px}
 .groups i{font-style:normal;font-size:26px;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--cc) 18%,transparent)}
 .groups small{color:var(--mute);font-size:12px}
+
+/* 網址連結 */
+.lnk{justify-self:start;display:inline-flex;align-items:center;max-width:100%;margin-top:6px;padding:6px 14px;min-height:36px;border-radius:99px;background:color-mix(in srgb,var(--c4) 14%,transparent);color:var(--c4);font-size:14px;font-weight:500;text-decoration:none;overflow-wrap:anywhere}
+
+/* 清單圓圈裡的頭貼 */
+.chk{position:relative;padding:0}
+.face{position:absolute;inset:2px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--cc) 18%,var(--card));color:var(--ink);font:18px Huninn,"Noto Sans TC",sans-serif}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tick{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--cc);border:2px solid var(--card);color:#fff;font-size:11px;line-height:16px;font-weight:700}
+
+/* 我的：三個數字可以點 */
+.stats button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 4px;display:grid;justify-items:center}
+.stats button:nth-child(2) b{color:var(--c2)}.stats button:nth-child(3) b{color:var(--c3)}
+.recent li button{flex:1;border:0;background:none;padding:0;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}
+.recent li button span{display:grid;overflow-wrap:anywhere}
+.ghost.wide{width:100%;margin-top:12px}

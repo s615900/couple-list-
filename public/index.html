@@ -60,10 +60,10 @@
       <p class="mail" id="email"></p>
     </div>
 
-    <div class="stats">
-      <div><b id="sAdd">0</b><span>我新增的</span></div>
-      <div><b id="sDone">0</b><span>我打勾的</span></div>
-      <div><b id="sBoth">0</b><span>一起完成</span></div>
+    <div class="stats" id="stats">
+      <button data-k="add"><b id="sAdd">0</b><span>我新增的 ›</span></button>
+      <button data-k="done"><b id="sDone">0</b><span>我打勾的 ›</span></button>
+      <button data-k="both"><b id="sBoth">0</b><span>一起完成 ›</span></button>
     </div>
 
     <h3 class="sec">最近完成</h3>
@@ -80,6 +80,10 @@
   </section>
 </main>
 
+<div class="sheet" id="statSheet" hidden>
+  <div class="panel"><h2 id="statTitle"></h2><ul class="recent" id="statList"></ul><button class="ghost wide" id="statClose">關閉</button></div>
+</div>
+
 <div class="sheet" id="catSheet" hidden>
   <div class="panel"><h2>選擇分類</h2><div class="chips" id="chips"></div></div>
 </div>
@@ -89,6 +93,7 @@
     <h2>想一起做什麼？</h2>
     <select id="aCat" aria-label="分類"></select>
     <input id="aTitle" placeholder="例如：去吃巷口那家拉麵" maxlength="60" required aria-label="項目">
+    <input id="aUrl" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="網址（選填）：地圖、食記、訂位…" aria-label="網址">
     <div class="row2"><button type="button" class="ghost" id="aClose">取消</button><button class="btn">加入清單</button></div>
   </form>
 </div>
