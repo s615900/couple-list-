@@ -10,6 +10,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const color=c=>`var(--c${c})`;
 const catIdx=name=>CATS.indexOf(name);
+const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const PEN=svg('M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4'),TRASH=svg('M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5');
 // 只有 http／https 才做成可點的連結
 const link=u=>{if(!/^https?:\/\//i.test(u||''))return'';let host='';try{host=new URL(u).hostname.replace(/^www\./,'')}catch(e){return''}
   return `<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(host)}</a>`};
@@ -173,13 +175,13 @@ function render(){
       <div><div class="tt">${esc(x.title)}</div>
         <div class="meta"><span>${esc(CATS[x.cat]||'未分類')}</span>${x.by?`<span>${esc(x.by)} 新增</span>`:''}${x.done?`<span>✓ ${esc(x.doneAt)}${x.doneBy?' · '+esc(x.doneBy)+' 打勾':''}</span>`:''}</div>
         ${x.note&&!ed?`<div class="note">${esc(x.note)}</div>`:''}${ed?'':link(x.url)}</div>
-      <div class="acts">${ed?'':`<button class="ib" data-a="edit" aria-label="編輯">✎</button><button class="ib" data-a="del" aria-label="刪除">✕</button>`}</div>
+      <div class="acts">${ed?'':`<button class="ib" data-a="edit" aria-label="編輯">${PEN}</button><button class="ib del" data-a="del" aria-label="刪除">${TRASH}</button>`}</div>
       ${ed?`<form class="ed" data-id="${x.id}">
         <input name="title" value="${esc(x.title)}" maxlength="60" required aria-label="項目">
         <select name="cat" aria-label="分類">${opts(x.cat)}</select>
         <input name="url" value="${esc(x.url)}" inputmode="url" autocapitalize="off" placeholder="網址（選填）" aria-label="網址">
         <textarea name="note" rows="2" placeholder="備註：地點、預算、想約的日期…" maxlength="300">${esc(x.note)}</textarea>
-        <div class="row2"><button type="button" class="ghost" data-a="cancel">取消</button><button class="btn">儲存</button></div></form>`:''}
+        <div class="row2"><button type="button" class="ghost danger" data-a="del">${TRASH}刪除</button><button type="button" class="ghost" data-a="cancel">取消</button><button class="btn">儲存</button></div></form>`:''}
     </li>`}).join('');
   try{localStorage.setItem('cl-view',JSON.stringify({cat,tab}))}catch(e){}
 }
@@ -220,7 +222,7 @@ $('list').addEventListener('click',e=>{
     toast(x.done?`完成「${x.title}」🎉`:'已改回待完成')}
   else if(a==='edit'){editing=x.id;render();document.querySelector('.ed input')?.focus()}
   else if(a==='cancel'){editing=null;render()}
-  else if(a==='del'){const idx=items.indexOf(x);items.splice(idx,1);undoItem={x,idx};
+  else if(a==='del'){editing=null;const idx=items.indexOf(x);items.splice(idx,1);undoItem={x,idx};
     act(()=>api('items?id='+x.id,{method:'DELETE'}),'已刪除');toast('已刪除',true)}
 });
 $('list').addEventListener('submit',e=>{e.preventDefault();const F=e.target.elements;const x=items.find(i=>String(i.id)===e.target.dataset.id);if(!x)return;

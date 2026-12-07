@@ -186,3 +186,9 @@ button{cursor:pointer}
 .appbar img{border-radius:7px}
 #app main{padding-top:0}
 #app .top[hidden]+main{padding-top:16px}
+
+/* 編輯、刪除按鈕 */
+.ib{display:grid;place-items:center}
+.ib svg,.danger svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ib.del,.danger{color:light-dark(#c0392b,#ff8a7a)}
+.danger{display:inline-flex;align-items:center;gap:4px;margin-right:auto}
