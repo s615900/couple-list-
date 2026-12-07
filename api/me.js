@@ -2,6 +2,7 @@
 // POST /api/me {name} 或 {avatar}  修改自己的名稱或照片
 const { requireUser } = require('../lib/auth');
 const ragic = require('../lib/ragic');
+const { fail } = require('../lib/error');
 
 // 只收網頁端縮好的小 JPEG
 const isAvatar = (v) => v === '' || (v.length <= 40000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v));
@@ -27,6 +28,6 @@ module.exports = async (req, res) => {
     // Ragic 暫時讀不到時仍讓人進得來，先用預設資料
     send(await ragic.getProfile(me.email).catch(() => ({ name: '', avatar: '' })));
   } catch (e) {
-    res.status(500).json({ error: e.message });
+    fail(res, e);
   }
 };

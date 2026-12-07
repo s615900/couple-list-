@@ -1,5 +1,5 @@
 // 只快取離線提示頁；清單頁面與 API 一律走網路，才不會看到舊資料
-const CACHE = 'cl-offline-v1';
+const CACHE = 'cl-offline-v2';
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.add('/offline.html')).then(() => self.skipWaiting()));
 });

@@ -18,6 +18,7 @@ function autoLogin(req) {
   if (email) req.headers.cookie = require(path.join(root, 'lib/auth')).sessionCookie(req, email).split(';')[0];
 }
 
+const RULES = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8')).headers;
 const API = ['items', 'me', 'logout', 'auth/google', 'auth/callback'];
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 http.createServer(async (req, res) => {
@@ -26,6 +27,7 @@ http.createServer(async (req, res) => {
   const { host, origin } = req.headers;
   if (host !== `localhost:${PORT}` || (origin && origin !== `http://localhost:${PORT}`)) { res.statusCode = 403; return res.end(); }
   const u = new URL(req.url, 'http://localhost');
+  for (const r of RULES) if (new RegExp(`^${r.source}$`).test(u.pathname)) r.headers.forEach((h) => res.setHeader(h.key, h.value));
   if (u.pathname.startsWith('/api/')) {
     const name = u.pathname.slice(5);
     if (!API.includes(name)) { res.statusCode = 404; return res.end(); }
