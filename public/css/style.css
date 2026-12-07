@@ -2,7 +2,7 @@
    IDEA: a shared ticket book — each wish is a stub you tear off when done
    PICTURE: the live list itself, with a progress stub on top
    COLOUR/TYPE: warm paper, deep ink, four category colours; Huninn rounded titles + Noto Sans TC
-   LAYOUT: one calm column, sticky add bar, chips to filter */
+   LAYOUT: one calm column, grouped wrapping chips to filter */
 :root{color-scheme:light dark;--bg:light-dark(#fbf6ef,#191512);--card:light-dark(#fff,#25201b);--ink:light-dark(#241c16,#f3ebe2);--mute:light-dark(#7a6c60,#b3a597);--line:light-dark(#eadfd2,#3a322b);--acc:#e4572e;
 --c0:#e4572e;--c7:#a8321a;--c1:#e9a23b;--c2:#2a9d8f;--c6:#1f6f78;--c3:#5b6cc9;--c4:#2f7fc1;--c5:#7a5bc9;--c8:#d6457a;--c9:#c9184a;--c10:#e07a9a;--c11:#6a8d3a;--c12:#2f5d3a;--c13:#4f9a5a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -25,15 +25,17 @@ button{cursor:pointer}
 .big small{font-size:.4em;opacity:.7}
 .bars{display:grid;gap:14px 22px;font-size:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .grp{display:grid;gap:6px;align-content:start}.gl{font-family:Huninn,sans-serif;font-size:15px;opacity:.75}
-.cgl{flex:none;align-self:center;font-size:13px;color:var(--mute);padding:0 2px 0 10px;white-space:nowrap}
+.cgl{font-size:13px;color:var(--mute);line-height:44px;white-space:nowrap}
 @media(max-width:600px){.bars{grid-template-columns:minmax(0,1fr)}}
 .bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.6em;gap:8px;align-items:center}
 .bar i{display:block;height:9px;border-radius:9px;background:color-mix(in srgb,var(--bg) 22%,transparent);overflow:hidden}
 .bar b{display:block;height:100%;border-radius:9px;transition:width .5s}
 .bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:520px){.stub{grid-template-columns:1fr;gap:12px}}
-.ctl{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.ctl{padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.chips{display:grid;gap:8px;justify-items:start}
+.crow{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:6px;justify-self:stretch}
+.crow>div{display:flex;flex-wrap:wrap;gap:6px}
 .chip{flex:none;border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:44px;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}

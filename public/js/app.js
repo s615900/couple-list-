@@ -42,8 +42,8 @@ function render(){
   const bar=i=>{const a=items.filter(x=>x.cat===i),d=a.filter(x=>x.done).length;const p=a.length?d/a.length*100:0;
     return `<div class="bar"><span>${CATS[i]}</span><i><b style="width:${p}%;background:${color(i)}"></b></i><span>${d}/${a.length}</span></div>`};
   $('bars').innerHTML=GROUPS.map(g=>`<div class="grp"><div class="gl">${g.n}</div>${g.c.map(bar).join('')}</div>`).join('');
-  $('chips').innerHTML=`<button class="chip" data-c="-1" aria-pressed="${cat===-1}">全部 ${tot}</button>`+GROUPS.map(g=>`<span class="cgl">${g.n}</span>`+g.c.map(i=>
-    `<button class="chip" data-c="${i}" aria-pressed="${cat===i}"><span class="dot" style="background:${color(i)}"></span>${CATS[i]} ${items.filter(x=>x.cat===i&&!x.done).length}</button>`).join('')).join('');
+  $('chips').innerHTML=`<button class="chip" data-c="-1" aria-pressed="${cat===-1}">全部 ${tot}</button>`+GROUPS.map(g=>`<div class="crow"><span class="cgl">${g.n}</span><div>`+g.c.map(i=>
+    `<button class="chip" data-c="${i}" aria-pressed="${cat===i}"><span class="dot" style="background:${color(i)}"></span>${CATS[i]} ${items.filter(x=>x.cat===i&&!x.done).length}</button>`).join('')+'</div></div>').join('');
   for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.s===stat);
   const q=$('q').value.trim();
   let a=items.filter(x=>(cat<0?(!PK.includes(x.cat)||q):x.cat===cat)&&(stat==='all'||(stat==='done')===!!x.done)&&(!q||(x.title+x.note).includes(q)));
