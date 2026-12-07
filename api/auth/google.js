@@ -12,7 +12,7 @@ module.exports = (req, res) => {
     res.setHeader('Set-Cookie', cookie(req, 'cl_state', state, 600));
     location = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({
       client_id: id, redirect_uri: origin + '/api/auth/callback',
-      response_type: 'code', scope: 'openid email', state, prompt: 'select_account',
+      response_type: 'code', scope: 'openid email profile', state, prompt: 'select_account',
     });
   }
   res.statusCode = 302;

@@ -14,11 +14,12 @@ couple-list/
 │   ├── auth/google.js   GET 導去 Google 登入
 │   ├── auth/callback.js GET Google 登入完跳回來
 │   ├── logout.js        POST 登出
-│   ├── me.js            GET 目前登入的人
+│   ├── me.js            GET 目前登入的人／POST 改名稱／照片
 │   └── items.js         GET／POST／PATCH／DELETE 清單項目
 ├── lib/
 │   ├── auth.js          登入名單、簽章 cookie
 │   └── ragic.js         Ragic 讀寫（用欄位名稱自動找欄位編號）
+├── dev.js               本機開發伺服器（npm run dev）
 ├── .env.example         環境變數範本
 ├── package.json
 └── README.md
@@ -43,12 +44,13 @@ couple-list/
 
 建立方式：Ragic →「從檔案匯入建立新表單」→ 上傳 `兩人清單_Ragic匯入.csv`，然後照上表改欄位類型。
 
+**個人資料**：在「我的」改的名稱和照片，會以一列「〔暱稱〕信箱」存在同一張表單（備註欄是 JSON），網站清單不顯示。
+
 ## 設定步驟
 
 1. **Ragic API 金鑰**：☰ → Service Account 建立服務帳號（或個人設定 → API 金鑰），給它這張表單的讀寫權限。自動找欄位編號需要「帳號管理員」權限；如果沒有，就在 `RAGIC_FIELD_IDS` 手動填欄位編號。
 2. **本機測試**
    ```bash
-   npm i -g vercel
    cp .env.example .env.local   # 填好所有值
    npm run dev                  # 打開 http://localhost:3012
    ```

@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>兩人清單</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -23,30 +23,83 @@
 <!-- 主畫面 -->
 <div id="app" hidden>
 <header class="wrap top">
-  <h1>我們的兩人清單</h1>
-  <div class="names"><span id="who"></span><button class="link" id="logout">登出</button></div>
-  <div class="stub">
-    <div class="big" id="big"></div>
-    <div class="bars" id="bars"></div>
-  </div>
+  <h1 id="title">我們的兩人清單</h1>
 </header>
-
-<div class="ctl"><div class="wrap">
-  <div class="chips" id="chips"></div>
-  <div class="tools"><div class="seg" id="seg">
-    <button data-s="todo">待完成</button><button data-s="done">已完成</button><button data-s="all">全部</button>
-  </div><input id="q" type="search" placeholder="搜尋，例如：玉山、台東" aria-label="搜尋"></div>
-  <form class="add" id="add">
-    <select id="aCat" aria-label="分類"></select>
-    <input id="aTitle" placeholder="想一起做什麼？例如：去吃巷口那家拉麵" maxlength="60" required>
-    <button class="btn">加入清單</button>
-  </form>
-</div></div>
 
 <main class="wrap">
   <p class="status" id="status" aria-live="polite"></p>
-  <ul class="list" id="list"></ul>
+  <section id="vHome" hidden>
+    <div class="hero">
+      <div class="ring" id="ring"><b id="pct">0%</b></div>
+      <div>
+        <p id="greet"></p>
+        <h2 id="total"></h2>
+        <small id="left"></small>
+      </div>
+    </div>
+    <div class="today" id="today"></div>
+    <div class="peaks" id="peaks"></div>
+    <div class="groups" id="groups"></div>
+  </section>
+  <section id="vList" hidden>
+    <input id="q" type="search" placeholder="搜尋，例如：玉山、台東" aria-label="搜尋">
+    <button class="filter" id="filter"></button>
+    <div id="overview"></div>
+    <ul class="list" id="list"></ul>
+  </section>
+  <section id="vMe" hidden>
+    <div class="card profile">
+      <div class="cover"></div>
+      <label class="avatar" aria-label="更換照片">
+        <span id="initial"></span><img id="pic" alt="大頭貼" referrerpolicy="no-referrer" hidden>
+        <input id="file" type="file" accept="image/*" hidden>
+      </label>
+      <button type="button" class="link" id="pick">更換照片</button>
+      <button type="button" class="link sub" id="resetPic" hidden>改回 Google 照片</button>
+      <h2 id="hello"></h2>
+      <p class="mail" id="email"></p>
+    </div>
+
+    <div class="stats">
+      <div><b id="sAdd">0</b><span>我新增的</span></div>
+      <div><b id="sDone">0</b><span>我打勾的</span></div>
+      <div><b id="sBoth">0</b><span>一起完成</span></div>
+    </div>
+
+    <h3 class="sec">最近完成</h3>
+    <ul class="recent" id="recent"></ul>
+
+    <h3 class="sec">設定</h3>
+    <div class="card">
+      <form id="nameForm">
+        <label for="nick">我的名稱</label>
+        <div class="nrow"><input id="nick" maxlength="12" required><button class="btn">儲存</button></div>
+      </form>
+      <button class="ghost" id="logout">登出</button>
+    </div>
+  </section>
 </main>
+
+<div class="sheet" id="catSheet" hidden>
+  <div class="panel"><h2>選擇分類</h2><div class="chips" id="chips"></div></div>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <form class="add" id="add">
+    <h2>想一起做什麼？</h2>
+    <select id="aCat" aria-label="分類"></select>
+    <input id="aTitle" placeholder="例如：去吃巷口那家拉麵" maxlength="60" required aria-label="項目">
+    <div class="row2"><button type="button" class="ghost" id="aClose">取消</button><button class="btn">加入清單</button></div>
+  </form>
+</div>
+
+<nav class="tabs" id="tabs" aria-label="主選單">
+  <button data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></svg><span>首頁</span></button>
+  <button data-t="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>清單</span></button>
+  <button class="fab" id="fab" aria-label="新增項目"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button data-t="done"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="none" d="m8 12.5 2.8 2.8L16.5 9.5"/></svg><span>已完成</span></button>
+  <button data-t="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9.5" r="3"/><path fill="none" d="M6.5 18.5c1-2.6 3-3.8 5.5-3.8s4.5 1.2 5.5 3.8"/></svg><span>我的</span></button>
+</nav>
 </div>
 
 <div class="toast" id="toast" hidden><span id="tmsg"></span><button id="undo">復原</button></div>

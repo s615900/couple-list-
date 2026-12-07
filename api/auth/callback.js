@@ -31,7 +31,7 @@ module.exports = async (req, res) => {
     if (p.aud !== process.env.GOOGLE_CLIENT_ID || p.exp * 1000 < Date.now() || p.email_verified !== true) return back('failed');
     if (!nameOf(p.email)) return back('denied');
 
-    cookies.push(sessionCookie(req, p.email));
+    cookies.push(sessionCookie(req, p.email, p.picture));
     back();
   } catch {
     back('failed');

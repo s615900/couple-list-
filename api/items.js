@@ -7,8 +7,9 @@ const ragic = require('../lib/ragic');
 
 module.exports = async (req, res) => {
   try {
-    const user = requireUser(req, res);
-    if (!user) return;
+    const me = requireUser(req, res);
+    if (!me) return;
+    const who = async () => (await ragic.getProfile(me.email)).name || me.name; // 寫入時用自訂名稱
     const id = Number(req.query.id);
     const b = req.body || {};
 
@@ -20,7 +21,7 @@ module.exports = async (req, res) => {
       const item = await ragic.create({
         title, cat: String(b.cat || ''), note: String(b.note || '').slice(0, 300),
         n: b.n ? Number(b.n) : '', done: b.done === true,
-      }, user);
+      }, await who());
       return res.json({ item });
     }
 
@@ -29,7 +30,7 @@ module.exports = async (req, res) => {
     if (req.method === 'PATCH') {
       if (typeof b.title === 'string') b.title = b.title.trim().slice(0, 60);
       if (typeof b.note === 'string') b.note = b.note.slice(0, 300);
-      return res.json({ item: await ragic.update(id, b, user) });
+      return res.json({ item: await ragic.update(id, b, typeof b.done === 'boolean' ? await who() : '') });
     }
     if (req.method === 'DELETE') {
       await ragic.remove(id);
